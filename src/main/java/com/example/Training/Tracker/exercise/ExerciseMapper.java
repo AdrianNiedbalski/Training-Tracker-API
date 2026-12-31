@@ -1,21 +1,21 @@
 package com.example.Training.Tracker.exercise;
 
+import com.example.Training.Tracker.exercise.dto.ExerciseRequestDTO;
+import com.example.Training.Tracker.exercise.dto.ExerciseResponseDTO;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ExerciseMapper {
-    ExerciseJpaRepository exerciseJpaRepository;
 
-    public ExerciseDTO toDTO(ExerciseEntity entity) {
-
-        return new ExerciseDTO(
+    public ExerciseResponseDTO toResponseDTO(ExerciseEntity entity) {
+        return new ExerciseResponseDTO(
                 entity.getId(),
                 entity.getName(),
                 entity.getCategory()
         );
     }
 
-    public ExerciseEntity toEntity (ExerciseDTO dto) {
+    public ExerciseEntity toEntity(ExerciseRequestDTO dto) {
         return new ExerciseEntity(
                 dto.getName(),
                 dto.getCategory()

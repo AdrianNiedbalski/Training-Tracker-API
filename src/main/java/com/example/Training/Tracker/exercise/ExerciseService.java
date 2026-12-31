@@ -1,5 +1,8 @@
 package com.example.Training.Tracker.exercise;
 
+import com.example.Training.Tracker.exercise.dto.ExercisePatchDTO;
+import com.example.Training.Tracker.exercise.dto.ExerciseRequestDTO;
+import com.example.Training.Tracker.exercise.dto.ExerciseResponseDTO;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,34 +22,34 @@ public class ExerciseService {
         this.exerciseMapper = exerciseMapper;
     }
 
-    public Collection<ExerciseDTO> getAllExercises() {
+    public Collection<ExerciseResponseDTO> getAllExercises() {
         List<ExerciseEntity> exerciseEntitiesList = exerciseJpaRepository.findAll();
-        List<ExerciseDTO> exerciseDTOList = new ArrayList<>();
+        List<ExerciseResponseDTO> exerciseDTOList = new ArrayList<>();
 
         for (ExerciseEntity exerciseEntity : exerciseEntitiesList) {
-            exerciseDTOList.add(exerciseMapper.toDTO(exerciseEntity));
+            exerciseDTOList.add(exerciseMapper.toResponseDTO(exerciseEntity));
         }
         return exerciseDTOList;
     }
 
-    public ExerciseDTO getExerciseById(Integer id) {
-        return exerciseMapper.toDTO(findExerciseOrThrow(id));
+    public ExerciseResponseDTO getExerciseById(Integer id) {
+        return exerciseMapper.toResponseDTO(findExerciseOrThrow(id));
     }
 
-    public void addExercise(ExerciseDTO exerciseDTO) {
+    public void addExercise(ExerciseRequestDTO exerciseDTO) {
         exerciseJpaRepository.save(exerciseMapper.toEntity(exerciseDTO));
     }
 
     @Transactional
-    public ExerciseDTO updateExercise(Integer id, ExerciseDTO exerciseDTO) {
+    public ExerciseResponseDTO updateExercise(Integer id, ExerciseRequestDTO exerciseDTO) {
         ExerciseEntity exerciseEntity = findExerciseOrThrow(id);
         exerciseEntity.setName(exerciseDTO.getName());
         exerciseEntity.setCategory(exerciseDTO.getCategory());
-        return exerciseMapper.toDTO(exerciseEntity);
+        return exerciseMapper.toResponseDTO(exerciseEntity);
     }
 
     @Transactional
-    public ExerciseDTO patchExercise(Integer id, ExerciseDTO exerciseDTO) {
+    public ExerciseResponseDTO patchExercise(Integer id, ExercisePatchDTO exerciseDTO) {
         ExerciseEntity exerciseEntity = findExerciseOrThrow(id);
 
         if (exerciseDTO.getName() != null) {
@@ -56,7 +59,7 @@ public class ExerciseService {
             exerciseEntity.setCategory(exerciseDTO.getCategory());
         }
 
-        return exerciseMapper.toDTO(exerciseEntity);
+        return exerciseMapper.toResponseDTO(exerciseEntity);
     }
 
     @Transactional
